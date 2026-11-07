@@ -1,6 +1,6 @@
 #!/bin/bash
 
-defaultDir='/home/mazhar/mzd/multimedia/picture/perfect pictures/'
+defaultDir='/home/mazhar/mzd/media/picture/wallpaper/'
 dir=${1:-$defaultDir}
 
 IFS=$'\r\n' GLOBIGNORE='*' command eval 'pictureList=($(find ${dir} -type f | grep -E -i "(\.jpg|\.jpeg|\.png)"))'

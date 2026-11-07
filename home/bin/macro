@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-macroFilesPath="$HOME/mzd/text/macros"
+macroFilesPath="$HOME/mzd/os/macros"
 macroFile=$(find "$macroFilesPath" -type f -printf "%f\n" | fzf)
 
 macroText=$("${macroFilesPath}"/"${macroFile}")

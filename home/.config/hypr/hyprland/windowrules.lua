@@ -1,5 +1,5 @@
 hl.window_rule({ match = { class = "^(mpv)$" }, float = true, pin = true })
-hl.window_rule({ match = { class = "^(Thunar)$" }, float = true })
+hl.window_rule({ match = { class = "^(thunar)$" }, float = true })
 hl.window_rule({ match = { class = "^(org.pulseaudio.pavucontrol)$" }, float = true })
 hl.window_rule({ match = { class = "^(macro-menu)$" }, float = true })
 hl.window_rule({ match = { class = "^(emoji-menu)$" }, float = true })

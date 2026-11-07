@@ -26,7 +26,6 @@ hl.config({
 		kb_options = "grp:caps_toggle",
 	},
 	cursor = {
-		no_warps = true,
 		zoom_detached_camera = false,
 	},
 	misc = {
@@ -39,6 +38,9 @@ hl.config({
 	},
 	ecosystem = {
 		no_donation_nag = true,
+	},
+	render = {
+		cm_auto_hdr = 0, -- fix for fullscreen mpv failing when on external monitor (disables HDR)
 	},
 })
 
