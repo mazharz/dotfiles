@@ -177,20 +177,22 @@ hl.bind("SUPER + CTRL + ALT + space", hl.dsp.exec_cmd("dunstctl set-paused toggl
 hl.bind("SUPER + x", hl.dsp.exec_cmd('grim -g "$(slurp)" -t ppm - | satty --filename -'))
 hl.bind("SUPER + ALT + x", hl.dsp.exec_cmd('grim -g "$(slurp -o -r)" -t ppm - | satty --filename -'))
 
+----------------------------------------------------------------------
+-- ocr
+----------------------------------------------------------------------
+
+local function exec_ocr(lang)
+	return function()
+		hl.dispatch(hl.dsp.exec_cmd("~/bin/ocr " .. lang))
+		hl.dispatch(hl.dsp.submap("reset"))
+	end
+end
+
 hl.bind("SUPER + SHIFT + x", hl.dsp.submap("ocr"))
 hl.define_submap("ocr", function()
-	hl.bind("e", function()
-		hl.dispatch(hl.dsp.exec_cmd("~/bin/ocr eng"))
-		hl.dispatch(hl.dsp.submap("reset"))
-	end)
-	hl.bind("f", function()
-		hl.dispatch(hl.dsp.exec_cmd("~/bin/ocr fas"))
-		hl.dispatch(hl.dsp.submap("reset"))
-	end)
-	hl.bind("d", function()
-		hl.dispatch(hl.dsp.exec_cmd("~/bin/ocr deu"))
-		hl.dispatch(hl.dsp.submap("reset"))
-	end)
+	hl.bind("e", exec_ocr("eng"))
+	hl.bind("f", exec_ocr("fas"))
+	hl.bind("d", exec_ocr("deu"))
 	hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
@@ -213,6 +215,26 @@ hl.bind("SUPER + SHIFT + mouse_up", function()
 end, { mouse = true })
 hl.gesture({ fingers = 3, direction = "up", action = "cursorZoom", zoom_level = 3 })
 hl.gesture({ fingers = 3, direction = "down", action = "cursorZoom", zoom_level = 1 })
+
+----------------------------------------------------------------------
+-- keyboard layout
+----------------------------------------------------------------------
+
+-- only "us" + one secondary layout are active at a time (caps toggles between them)
+local function set_secondary_layout(layout, variant)
+	return function()
+		hl.config({ input = { kb_layout = "us," .. layout, kb_variant = "," .. variant } })
+		hl.dispatch(hl.dsp.submap("reset"))
+	end
+end
+
+hl.bind("SUPER + i", hl.dsp.submap("kblayout"))
+hl.define_submap("kblayout", function()
+	hl.bind("f", set_secondary_layout("ir", ""))
+	hl.bind("d", set_secondary_layout("de", ""))
+	hl.bind("k", set_secondary_layout("ir", "ku_ara"))
+	hl.bind("escape", hl.dsp.submap("reset"))
+end)
 
 ----------------------------------------------------------------------
 -- misc

@@ -19,10 +19,9 @@ hl.config({
 		blur = { enabled = false },
 	},
 	input = {
+		-- secondary layout is swapped at runtime, see keybinds.lua
 		kb_layout = "us,ir",
-		-- kb_layout = "us,de",
-		-- kb_layout = "us,ir,de,ir",
-		-- kb_variant = ",,,ku_ara",
+		kb_variant = ",",
 		kb_options = "grp:caps_toggle",
 	},
 	cursor = {
