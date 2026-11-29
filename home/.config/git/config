@@ -12,6 +12,9 @@
 [log]
   date = iso
 
+[diff]
+  context = 6
+
 [interactive]
   diffFilter = delta --color-only
 

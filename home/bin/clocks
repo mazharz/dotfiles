@@ -1,7 +1,7 @@
 #!/bin/bash
 
-labels=(UTC Germany Iran)
-timezones=(UTC Europe/Berlin Asia/Tehran)
+labels=(UTC Germany Iran NY)
+timezones=(UTC Europe/Berlin Asia/Tehran America/New_York)
 
 output=""
 

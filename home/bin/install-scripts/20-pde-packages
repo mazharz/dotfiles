@@ -31,7 +31,7 @@ sudo pamcan -S xf86-input-wacom
 
 echo '# Installing google cloud cli tools...'
 sleep 1
-trizen -S google-cloud-cli google-cloud-cli-gke-gcloud-auth-plugin
+sudo pacman -S google-cloud-cli gke-gcloud-auth-plugin kubectl
 
 echo '# Installing kubernetes cli tools...'
 sleep 1

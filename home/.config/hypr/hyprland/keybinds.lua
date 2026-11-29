@@ -188,7 +188,7 @@ local function exec_ocr(lang)
 	end
 end
 
-hl.bind("SUPER + SHIFT + x", hl.dsp.submap("ocr"))
+hl.bind("SUPER + SHIFT + o", hl.dsp.submap("ocr"))
 hl.define_submap("ocr", function()
 	hl.bind("e", exec_ocr("eng"))
 	hl.bind("f", exec_ocr("fas"))

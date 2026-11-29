@@ -25,6 +25,7 @@ hl.config({
 		kb_options = "grp:caps_toggle",
 	},
 	cursor = {
+		no_warps = true,
 		zoom_detached_camera = false,
 	},
 	misc = {

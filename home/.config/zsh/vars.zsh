@@ -27,6 +27,3 @@ export DIR_SHORTCUTS="u:$HOME/mzd/media/unseen;m:$HOME/mzd/music;c:$HOME/mzd/cod
 
 # rust
 source "$HOME/.cargo/env"
-
-# google cloud cli
-source /etc/profile.d/google-cloud-cli.sh
