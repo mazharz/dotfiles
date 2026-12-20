@@ -70,5 +70,7 @@ vim.cmd("set shortmess+=I")
 vim.api.nvim_create_autocmd("TextYankPost", {
 	pattern = "*",
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
-	command = "lua vim.highlight.on_yank()",
+	callback = function()
+		vim.hl.hl_op()
+	end,
 })

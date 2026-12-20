@@ -35,11 +35,14 @@ local setupLsp = function()
 		vim.keymap.set("n", "ghi", ":split | lua vim.lsp.buf.implementation()<CR>", bufopts)
 		vim.keymap.set("n", "gti", ":tab split | lua vim.lsp.buf.implementation()<CR>", bufopts)
 
+		local function open_diag_float(_, jump_bufnr)
+			vim.diagnostic.open_float({ bufnr = jump_bufnr, scope = "cursor", focus = false })
+		end
 		vim.keymap.set("n", "<leader>j", function()
-			vim.diagnostic.jump({ count = 1, float = true })
+			vim.diagnostic.jump({ count = 1, on_jump = open_diag_float })
 		end, bufopts)
 		vim.keymap.set("n", "<leader>k", function()
-			vim.diagnostic.jump({ count = -1, float = true })
+			vim.diagnostic.jump({ count = -1, on_jump = open_diag_float })
 		end, bufopts)
 
 		vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, bufopts)

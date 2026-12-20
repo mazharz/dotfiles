@@ -20,7 +20,7 @@ export PATH="$PATH":"$HOME/bin"
 export PATH="$PATH":"$VOLTA_HOME/bin"
 export PATH="$HOME/.local/bin":"$PATH"
 
-export DIR_SHORTCUTS="u:$HOME/mzd/media/unseen;m:$HOME/mzd/music;c:$HOME/mzd/code;b:$HOME/mzd/doc/book;o:$HOME/mzd/os;s:$HOME/mzd/media/series;f:$HOME/mzd/media/personal/family/;d:$HOME/Downloads/;p:$HOME/mzd/media/picture/"
+export DIR_SHORTCUTS="u:$HOME/mzd/media/unseen;m:$HOME/mzd/music;c:$HOME/mzd/code;b:$HOME/mzd/doc/book;o:$HOME/mzd/os;s:$HOME/mzd/media/series;f:$HOME/mzd/media/personal/family/;d:$HOME/mzd/doc/;D:$HOME/Downloads/;p:$HOME/mzd/media/picture/"
 
 # lf
 [ -n "$LF_LEVEL" ] && PS1="L$LF_LEVEL $PS1"
